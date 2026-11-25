@@ -1,0 +1,15 @@
+# ============================================================================
+# FILE: infra/terraform/.gitignore
+# PURPOSE: Exclude Terraform caches, private deployment inputs, plans and state.
+# OWNER: Platform & Operations
+# SINCE: week-34
+# RELATED: ADR-004, docs/week34-implementation-plan.md
+# NOTES: Prepared only. Apply creates billable resources and requires account/domain confirmation and explicit approval.
+# ============================================================================
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
