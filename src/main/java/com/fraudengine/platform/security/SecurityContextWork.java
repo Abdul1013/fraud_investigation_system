@@ -10,7 +10,7 @@
  * RELATED:     ADR-001, ADR-005, docs/week28-implementation-plan.md
  * ----------------------------------------------------------------------------
  * NOTES:
- *   - Spring Security owns context installation and restoration around the captured runnable.
+ *   - Spring Security restores caller context; OpenTelemetry restores trace context across the bounded task executor.
  * ============================================================================
  */
 package com.fraudengine.platform.security;
@@ -27,6 +27,6 @@ public class SecurityContextWork implements AuthenticatedWork {
     @Override
     public Runnable capture(Runnable work) {
         caller.requireAuthenticated();
-        return new DelegatingSecurityContextRunnable(work);
+        return io.opentelemetry.context.Context.current().wrap(new DelegatingSecurityContextRunnable(work));
     }
 }

@@ -50,10 +50,12 @@ public class ReleaseRegistry implements ReleaseCatalog {
 
   @Override
   public ReleaseEnvelope active() {
-    if (path.isBlank()) return null;
+    if (path.isBlank())
+      return null;
     try (var input = resources.getResource(path).getInputStream()) {
       byte[] bytes = input.readNBytes(65537);
-      if (bytes.length > 65536) throw new IllegalArgumentException("Release exceeds size bound");
+      if (bytes.length > 65536)
+        throw new IllegalArgumentException("Release exceeds size bound");
       var envelope = mapper.readValue(bytes, ReleaseEnvelope.class);
       prompts.byReference(envelope.promptReference());
       return envelope;
@@ -67,11 +69,10 @@ public class ReleaseRegistry implements ReleaseCatalog {
   public void record(ReleaseEnvelope envelope) {
     try {
       String body = mapper.writeValueAsString(envelope);
-      String digest =
-          HexFormat.of()
-              .formatHex(
-                  MessageDigest.getInstance("SHA-256")
-                      .digest(body.getBytes(StandardCharsets.UTF_8)));
+      String digest = HexFormat.of()
+          .formatHex(
+              MessageDigest.getInstance("SHA-256")
+                  .digest(body.getBytes(StandardCharsets.UTF_8)));
       jdbc.update(
           "INSERT INTO platform.ai_releases(release_id,checksum,envelope) VALUES (?,?,?::jsonb) ON"
               + " CONFLICT DO NOTHING",
