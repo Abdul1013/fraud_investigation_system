@@ -1,0 +1,8 @@
+{
+  "_file": "src/main/resources/prompts/manifest.json",
+  "_purpose": "Pin immutable prompt bytes; changes require a new version",
+  "prompts": {
+    "investigator-v1": "20407ba592d39ea95f2f1f8be5f34786824781931a83504b42c7653d362a6cc0",
+    "investigator-v2": "16228bea65e86e08553aac7022633cfc3511f844b597028b94ec3e40fa444de7"
+  }
+}

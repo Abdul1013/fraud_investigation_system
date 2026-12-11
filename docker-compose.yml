@@ -1,3 +1,12 @@
+# ============================================================================
+# FILE:        docker-compose.yml
+# PURPOSE:     Configure isolated local workflow infrastructure and explicit compatibility tests.
+# OWNER:       Fraud Investigation Engineering
+# SINCE:       week-26
+# RELATED:     context.md, curriculum week 29
+# NOTES:
+#   - Keep measured results separate from fixtures and pending human review.
+# ============================================================================
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -10,6 +19,25 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  keycloak:
+    profiles: [identity]
+    image: quay.io/keycloak/keycloak:26.8.1
+    # Validate only when this service starts; unrelated profiles do not need identity credentials.
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - 'test -n "$$KC_BOOTSTRAP_ADMIN_USERNAME" && test -n "$$KC_BOOTSTRAP_ADMIN_PASSWORD" || { echo "Set private Keycloak administrator credentials" >&2; exit 1; }; exec /opt/keycloak/bin/kc.sh "$$@"'
+      - --
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:-}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-}
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./infra/keycloak/fraud-realm.json:/opt/keycloak/data/import/fraud-realm.json:ro
+    ports:
+      - "127.0.0.1:8081:8080"
+
   rabbitmq:
     profiles: [future]
     image: rabbitmq:3-management
@@ -18,10 +46,14 @@ services:
       - "15672:15672"
 
   temporal:
-    profiles: [future]
-    image: temporalio/auto-setup:1.24.2
+    profiles: [durable]
+    image: temporalio/temporal:1.4.1
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--ui-ip", "0.0.0.0", "--db-filename", "/data/temporal.db"]
+    volumes:
+      - temporal_data:/data
     ports:
-      - "7233:7233"
+      - "127.0.0.1:7233:7233"
+      - "127.0.0.1:8233:8233"
 
   otel-collector:
     profiles: [future]
@@ -35,3 +67,5 @@ services:
 
 volumes:
   postgres_data:
+  temporal_data:
+  keycloak_data:
