@@ -1,0 +1,68 @@
+{
+  "_file": "docs/evidence/week33/performance-comparison.json",
+  "_purpose": "Measured unchanged warm-query workloads, including observed regressions",
+  "comparability": "Same k6 script, two VUs, twenty seconds, corpus checksum, query, exact evidence checks and configured bounds. Sequential workstation runs are not controlled dedicated-hardware experiments. Baseline preceded all Week 33 controls; optimized includes their cost, not a cache-only A/B.",
+  "results": [
+    {
+      "kind": "fixture",
+      "baseline": {
+        "avg": 85.09146382978724,
+        "med": 83.449,
+        "p(95)": 93.0196,
+        "p(99)": 113.89095999999999,
+        "min": 77.391,
+        "max": 129.194
+      },
+      "optimized": {
+        "p(95)": 150.76655,
+        "p(99)": 174.4532,
+        "min": 129.701,
+        "max": 200.506,
+        "avg": 139.1016701388889,
+        "med": 136.6635
+      },
+      "p95ChangePercent": 62.080411010152694,
+      "throughputBefore": 23.359732979365454,
+      "throughputAfter": 14.253247142100221,
+      "baselineEmbeddingCalls": 470,
+      "optimizedEmbeddingCalls": 0,
+      "cacheHits": 288.0,
+      "qualityBefore": 1,
+      "qualityAfter": 1,
+      "failuresBefore": 0,
+      "failuresAfter": 0.0
+    },
+    {
+      "kind": "native",
+      "baseline": {
+        "max": 175.773,
+        "avg": 109.79149175824183,
+        "med": 107.6895,
+        "p(95)": 125.64104999999999,
+        "p(99)": 145.85039999999998,
+        "min": 97.63
+      },
+      "optimized": {
+        "p(99)": 548.13999,
+        "min": 138.632,
+        "max": 560.403,
+        "avg": 175.27850869565225,
+        "med": 155.0925,
+        "p(95)": 248.9348
+      },
+      "p95ChangePercent": 98.13174117853998,
+      "throughputBefore": 18.072398923778717,
+      "throughputAfter": 11.14778895238605,
+      "baselineEmbeddingCalls": 364,
+      "optimizedEmbeddingCalls": 0,
+      "cacheHits": 230.0,
+      "qualityBefore": 1,
+      "qualityAfter": 1,
+      "failuresBefore": 0,
+      "failuresAfter": 0.0
+    }
+  ],
+  "conclusion": "No measured latency or throughput improvement. Cache avoided all repeated query embeddings; new authorization, trust, database rate and validation work and workstation variability accompany worse observed latency. Do not describe this as a performance speedup.",
+  "scaling": "Keep native inference avoidance as a resource result; investigate database/read authorization overhead with correlated profiling before increasing limits. Production sizing, cold queries and mixed workloads remain unmeasured.",
+  "humanReview": "pending review"
+}

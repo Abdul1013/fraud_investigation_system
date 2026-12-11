@@ -1,0 +1,38 @@
+{
+  "_file": "docs/evidence/week33/fixture-baseline.json",
+  "_purpose": "Actual fixed k6 warm-read workload; synthetic corpus and local learning authentication",
+  "kind": "fixture",
+  "phase": "baseline",
+  "embeddingSpace": "fixture:token-hash-v2:1536",
+  "fixtureEmbeddings": true,
+  "durationSeconds": 20,
+  "virtualUsers": 2,
+  "datasetChecksum": "a9815cffbccd4ad7b1cd0af80711736da1930388b195d32180b5dc280f6010d6",
+  "queryEmbeddingCalls": 470,
+  "k6ExitCode": 0,
+  "measuredInputTokens": null,
+  "estimatedLocalComputeUsd": null,
+  "latencyMillis": {
+    "avg": 85.09146382978724,
+    "med": 83.449,
+    "p(95)": 93.0196,
+    "p(99)": 113.89095999999999,
+    "min": 77.391,
+    "max": 129.194
+  },
+  "failures": {
+    "rate": 0,
+    "failedRequests": 0,
+    "successfulRequests": 470
+  },
+  "throughput": {
+    "count": 470,
+    "rate": 23.359732979365454
+  },
+  "quality": {
+    "rate": 1,
+    "passes": 470,
+    "fails": 0
+  },
+  "costScope": "Model inference estimate only; excludes authentication, database and host costs."
+}
