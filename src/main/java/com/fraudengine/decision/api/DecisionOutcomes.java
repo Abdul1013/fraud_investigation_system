@@ -20,6 +20,9 @@ import java.util.UUID;
 
 public interface DecisionOutcomes {
     List<Outcome> pending(int limit);
+
     void delivered(long sequence);
-    record Outcome(long sequence,UUID recommendationId,String state,String operationKey) {}
+
+    record Outcome(long sequence, UUID recommendationId, String state, String operationKey) {
+    }
 }

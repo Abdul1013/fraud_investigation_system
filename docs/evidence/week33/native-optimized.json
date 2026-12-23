@@ -1,0 +1,40 @@
+{
+  "_file": "docs/evidence/week33/native-optimized.json",
+  "_purpose": "Actual fixed k6 warm-read workload; synthetic corpus and local learning authentication",
+  "kind": "native",
+  "phase": "optimized",
+  "embeddingSpace": "ollama:embeddinggemma@85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+  "fixtureEmbeddings": false,
+  "durationSeconds": 20,
+  "virtualUsers": 2,
+  "datasetChecksum": "a9815cffbccd4ad7b1cd0af80711736da1930388b195d32180b5dc280f6010d6",
+  "queryEmbeddingCalls": 0,
+  "k6ExitCode": 0,
+  "measuredInputTokens": 0.0,
+  "estimatedLocalComputeUsd": 0.0,
+  "latencyMillis": {
+    "p(99)": 548.13999,
+    "min": 138.632,
+    "max": 560.403,
+    "avg": 175.27850869565225,
+    "med": 155.0925,
+    "p(95)": 248.9348
+  },
+  "failures": {
+    "failedRequests": 0,
+    "rate": 0.0,
+    "successfulRequests": 230
+  },
+  "throughput": {
+    "count": 230,
+    "rate": 11.14778895238605
+  },
+  "quality": {
+    "rate": 1,
+    "passes": 230,
+    "fails": 0
+  },
+  "cacheHits": 230.0,
+  "cacheMisses": 0.0,
+  "costScope": "Model inference estimate only; excludes authentication, database and host costs."
+}

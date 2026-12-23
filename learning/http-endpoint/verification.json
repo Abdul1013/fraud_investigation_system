@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-18",
+  "branch": "learning/read-only-http-endpoint",
+  "command": "mvn -o -q -f learning/http-endpoint/pom.xml test",
+  "java": "Temurin 25.0.4.1",
+  "results": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "Standalone application; real loopback HTTP on a random test port; no database or AI services.",
+  "environmentNote": "Initial sandbox run could not bind a socket; rerun with loopback permission passed.",
+  "aiUsage": "AI implemented the exercise and verified responses using real HTTP tests.",
+  "humanReview": "Pending; see prediction exercise in README.",
+  "limitations": "No authentication, persistence, model calls, or production-readiness claim."
+}

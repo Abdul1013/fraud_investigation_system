@@ -1,0 +1,52 @@
+# ============================================================================
+# FILE:        .github/workflows/eval-gate.yml
+# PURPOSE:     Require actual semantic quality measurements on every proposed source change.
+# OWNER:       Platform & Operations
+# SINCE:       week-30
+# RELATED:     docs/week30-implementation.md
+# NOTES:
+#   - Fixture checks cannot satisfy this job; model bytes are checked before evaluation.
+#   - Configure semantic-evaluation as a required branch check in GitHub after review.
+# ============================================================================
+name: evaluation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  semantic-evaluation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Start pinned local inference runtime
+        run: |
+          docker run -d --name evaluation-ollama -p 127.0.0.1:11434:11434 ollama/ollama@sha256:44833c52df2a164cc1238a96ce100123c8e54082b85c5e235a9cb5a7adc55f27
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:11434/api/version; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:11434/api/version
+          docker exec evaluation-ollama ollama pull embeddinggemma
+          python3 - <<'PYCODE'
+          import json, urllib.request
+          models=json.load(urllib.request.urlopen('http://127.0.0.1:11434/api/tags'))['models']
+          assert any(m['name']=='embeddinggemma:latest' and m['digest']=='85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1' for m in models), 'Embedding model bytes changed; review a new version explicitly'
+          PYCODE
+      - name: Unit gate and known regression rejection
+        run: mvn -B -q -Dtest=EvalGateTest test
+      - name: Measured semantic quality gate
+        run: mvn -B -q -Deval.native=true '-Dtest=EvaluationIntegrationTest#semanticQualityGateUsesActualLocalEmbeddings' test
+      - name: Preserve reports including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week30-evaluation
+          path: |
+            docs/evidence/week30/semantic-*.json
+            target/week30/
+            target/surefire-reports/
